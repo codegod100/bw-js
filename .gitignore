@@ -1,0 +1,16 @@
+_fresh/
+dist/
+bin/
+node_modules/
+
+.deno/
+
+.idea/
+.vscode/
+*.swp
+
+.DS_Store
+
+gui.so
+result
+result-1

@@ -1,0 +1,33 @@
+{
+  "name": "bw-secrets-gui",
+  "version": "0.1.0",
+  "tasks": {
+    "dev": "deno run -A --watch=static/,routes/ dev.ts",
+    "build": "deno run -A dev.ts build",
+    "start": "deno run -A --watch=static/,routes/ main.ts",
+    "desktop": "deno desktop ."
+  },
+  "imports": {
+    "@/": "./",
+    "fresh": "jsr:@fresh/core@^2.0.0",
+    "preact": "npm:preact@^10.22.0",
+    "@preact/signals": "npm:@preact/signals@^1.2.3",
+    "preact/": "npm:/preact@^10.22.0/",
+    "@bitwarden/sdk-client/": "../languages/js/sdk-client/src/",
+    "@bitwarden/sdk-wasm": "../languages/js/wasm/index.js",
+    "@bitwarden/sdk-wasm-internal": "../languages/js/wasm/"
+  },
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact",
+    "lib": ["dom", "dom.iterable", "dom.asynciterable", "deno.ns"]
+  },
+  "exclude": ["**/_fresh/*"],
+  "desktop": {
+    "app": {
+      "name": "Bitwarden Secrets",
+      "identifier": "com.example.bw-secrets-gui"
+    },
+    "backend": "cef"
+  }
+}
